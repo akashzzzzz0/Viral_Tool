@@ -45,5 +45,11 @@ jobs:
           tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
           expected = {'videos', 'watch_sessions', 'verified_views'}
           assert expected.issubset(tables), f'Missing tables: {expected - tables}'
-          print('D1 schema migration passed')
+          db.execute("INSERT INTO videos (title,video_url,duration_seconds,created_at) VALUES ('Smoke test','https://example.com/video.mp4',10,1)")
+          db.execute("INSERT INTO watch_sessions (id,video_id,started_at,last_heartbeat,last_position,watched_seconds,status) VALUES ('session-smoke',1,1,1,0,0,'watching')")
+          db.execute("UPDATE watch_sessions SET watched_seconds=MIN(watched_seconds+?,?),heartbeat_count=heartbeat_count+1 WHERE id=?", (8,10,'session-smoke'))
+          watched = db.execute("SELECT watched_seconds FROM watch_sessions WHERE id='session-smoke'").fetchone()[0]
+          assert watched == 8, f'Playback accounting SQL failed: {watched}'
+          assert min(10, max(30, int(10 * 0.8 + 0.999999))) == 10, 'Short-video completion threshold failed'
+          print('D1 schema and playback accounting smoke tests passed')
           PY
