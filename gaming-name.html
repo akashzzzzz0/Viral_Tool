@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FF & PUBG Pro Name Maker (60+ Fonts) • Akash Viral Tools</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: radial-gradient(circle at top left, #1e1b4b, #090d16 55%, #0f172a); color: #f8fafc; min-height: 100vh; padding: 16px 16px 40px; }
+    .container { max-width: 680px; margin: 0 auto; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .back { color: #a5b4fc; text-decoration: none; font-size: 13px; font-weight: 700; background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255,255,255,0.1); padding: 9px 14px; border-radius: 12px; }
+    .dl-btn { background: linear-gradient(135deg, #10b981, #059669); color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; padding: 9px 14px; border-radius: 12px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25); }
+    .header { background: linear-gradient(135deg, #f59e0b, #dc2626); padding: 22px 18px; border-radius: 20px; text-align: center; margin-bottom: 16px; box-shadow: 0 10px 25px rgba(220, 38, 38, 0.25); }
+    .header h1 { font-size: 21px; font-weight: 800; }
+    .header p { font-size: 13px; opacity: 0.92; margin-top: 5px; }
+    .ad-box { background: rgba(15, 23, 42, 0.6); border: 1px dashed rgba(148, 163, 184, 0.3); border-radius: 14px; padding: 12px; text-align: center; font-size: 11px; color: #64748b; margin: 14px 0; }
+    input { width: 100%; padding: 15px 18px; border-radius: 16px; border: 1px solid rgba(245, 158, 11, 0.5); background: rgba(30, 41, 59, 0.75); backdrop-filter: blur(12px); color: #fff; font-size: 15px; margin-bottom: 12px; outline: none; }
+    input:focus { border-color: #f59e0b; box-shadow: 0 0 18px rgba(245, 158, 11, 0.25); }
+    .count-badge { font-size: 12px; color: #38bdf8; font-weight: 700; margin-bottom: 12px; text-align: right; }
+    .name-card { background: rgba(30, 41, 59, 0.6); backdrop-filter: blur(12px); padding: 13px 16px; border-radius: 14px; margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .name-text { font-size: 15px; font-weight: 600; word-break: break-all; padding-right: 12px; color: #f1f5f9; }
+    .copy-btn { background: linear-gradient(135deg, #6366f1, #ec4899); color: #fff; border: none; padding: 8px 15px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="top-bar">
+    <a href="index.html" class="back">← All Apps</a>
+    <a href="#download-apk" onclick="alert('APK App link yahan update hoga!')" class="dl-btn">⬇ Download APK</a>
+  </div>
+
+  <div class="header">
+    <h1>🔥 FF & PUBG Pro Name Maker</h1>
+    <p>60+ Working Stylish Unicode Fonts & Pro Gaming Nicknames</p>
+  </div>
+
+  <!-- ADSTERRA TOP BANNER AD -->
+  <div class="ad-box">Adsterra Top Banner Space</div>
+
+  <input type="text" id="nameInput" placeholder="Enter your name (e.g. Akash)..." oninput="generateNames()" />
+  <div class="count-badge" id="countBadge">60 Working Styles Ready</div>
+  <div id="results"></div>
+
+  <!-- ADSTERRA BOTTOM AD -->
+  <div class="ad-box">Adsterra Bottom Ad Space</div>
+</div>
+
+<script>
+  const normal = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  const maps = [
+    "𝖆𝖇𝖈𝖉𝖊𝖋𝖌𝖍𝖎𝖏𝖐𝖑𝖒𝖓𝖔𝖕𝖖𝖗𝖘𝖙𝖚𝖛𝖜𝖝𝖞𝖟𝕬𝕭𝕮𝕯𝕰𝕱𝕲𝕳𝕴𝕵𝕶𝕷𝕸𝕹𝕺𝕻𝕼𝕽𝕾𝕿𝖀𝖁𝖂𝖃𝖄𝖅0123456789",
+    "𝓪𝓫𝓬𝓭𝓮𝓯𝓰𝓱𝓲𝓳𝓴𝓵𝓶𝓷𝓸𝓹𝓺𝓻𝓼𝓽𝓾𝓿𝔀𝔁𝔂𝔃𝓐𝓑𝓒𝓓𝓔𝓕𝓖𝓗𝓘𝓙𝓚𝓛𝓜𝓝𝓞𝓟𝓠𝓡𝓢𝓣𝓤𝓥𝓦𝓧𝓨𝓩0123456789",
+    "𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡",
+    "𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭𝟬𝟭𝟮𝟯𝟰𝟱𝟲𝟳𝟴𝟵",
+    "𝘢𝘣𝘤𝘥𝘦𝘧𝘨𝘩𝘪𝘫𝘬𝘭𝘮𝘯𝘰𝘱𝘲𝘳𝘴𝘵𝘶𝘷𝘸𝘹𝘺𝘻𝘈𝘉𝘊𝘋𝘌𝘍𝘎𝘏𝘐𝘑𝘒𝘓𝘔𝘕𝘖𝘗𝘘𝘙𝘚𝘛𝘜𝘝𝘞𝘟𝘠𝘡0123456789",
+    "𝙖𝙗𝙘𝙙𝙚𝙛𝙜𝙝𝙞𝙟𝙠𝙡𝙢𝙣𝙤𝙥𝙦𝙧𝙨𝙩𝙪𝙫𝙬𝙭𝙮𝙯𝘼𝘽𝘾𝘿𝙀𝙁𝙂𝙃𝙄𝙅𝙆𝙇𝙈𝙉𝙊𝙋𝙌𝙍𝙎𝙏𝙐𝙑𝙒𝙓𝙔𝙕0123456789",
+    "𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉𝟶𝟷𝟸𝟹𝟺𝟻𝟼𝟽𝟾𝟿",
+    "ⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ⓪①②③④⑤⑥⑦⑧⑨",
+    "🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩🅐🅑🅒🅓🅔🅕🅖🅗🅘🅙🅚🅛🅜🅝🅞🅟🅠🅡🅢🅣🅤🅥🅦🅧🅨🅩⓿❶❷❸❹❺❻❼❽❾",
+    "🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉🅰🅱🅲🅳🅴🅵🅶🅷🅸🅹🅺🅻🅼🅽🅾🅿🆀🆁🆂🆃🆄🆅🆆🆇🆈🆉0123456789",
+    "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀsᴛᴜᴠᴡxʏᴢ0123456789",
+    "αв¢∂єfgнιנкℓмησρqяѕтυνωχуzαв¢∂єfgнιנкℓмησρqяѕтυνωχуz0123456789",
+    "卂乃匚ᗪ乇千Ꮆ卄丨ﾌҜㄥ爪几ㄖ卩Ɋ尺丂ㄒㄩᐯ山乂ㄚ乙卂乃匚ᗪ乇千Ꮆ卄丨ﾌҜㄥ爪几ㄖ卩Ɋ尺丂ㄒㄩᐯ山乂ㄚ乙0123456789",
+    "ค๒ς๔єŦﻮђเןкl๓ภ๏קợгรtยvฬאץչค๒ς๔єŦﻮђเןкl๓ภ๏קợгรtยvฬאץչ0123456789",
+    "ąცƈɖɛʄɠɧıʝƙƖɱŋơ℘զཞʂɬų۷ῳҳყʑąცƈɖɛʄɠɧıʝƙƖɱŋơ℘զཞʂɬų۷ῳҳყʑ0123456789",
+    "ǟɮƈɖɛʄɢɦɨʝӄʟʍռօքզʀֆȶʊʋաӼʏʐǟɮƈɖɛʄɢɦɨʝӄʟʍռօքզʀֆȶʊʋաӼʏʐ0123456789"
+  ];
+
+  function convertFont(text, mapStr) {
+    const arr = Array.from(mapStr);
+    return Array.from(text).map(ch => {
+      const idx = normal.indexOf(ch);
+      return idx !== -1 && arr[idx] ? arr[idx] : ch;
+    }).join('');
+  }
+
+  const frames = [
+    n => `꧁༒☬${n}☬༒꧂`,
+    n => `亗『${n}』亗`,
+    n => `么 ${n} 么`,
+    n => `★彡[${n}]彡★`,
+    n => `乂❤‿❤乂 ${n}`,
+    n => `⚡${n}⚡YT`,
+    n => `『ᴹᵛᴸ』•${n}ツ`,
+    n => `☠️${n}☠️ᴾᴿᴼ`,
+    n => `꧁ঔৣ☬✞${n}✞☬ঔৣ꧂`,
+    n => `乡${n}乡`,
+    n => `▄︻デ${n}══━一`,
+    n => `༺₦Ї₦ℑ₳༻${n}`,
+    n => `◥▓▓${n}▓▓◤`,
+    n => `♛┈⛧┈┈•༶${n}༶•┈┈⛧┈♛`,
+    n => `×º°”˜`”°º× ${n} ×º°”˜`”°º×`,
+    n => `★·.·´¯`·.·★ ${n} ★·.·´¯`·.·★`,
+    n => `【★】${n}【★】`,
+    n => `꧁•⊹٭${n}٭⊹•꧂`,
+    n => `╰☆☆ ${n} ☆☆╮`,
+    n => `༒☬${n}☬༒`,
+    n => `๖ۣۜZΞUS༻${n}™`,
+    n => `『ᵍᵒᵈ』${n}々`,
+    n => `ズ${n}气`,
+    n => `父${n}父`,
+    n => `ツ${n}ツ`,
+    n => `✿${n}✿`,
+    n => `♛${n}♛`,
+    n => `⚡${n}⚡`,
+    n => `꧁${n}꧂`,
+    n => `★${n}★`,
+    n => `❖${n}❖`,
+    n => `•°¯`•• ${n} ••´¯°•`,
+    n => `ıllıllı ${n} ıllıllı`,
+    n => `▌│█║▌║▌║ ${n} ║▌║▌║█│▌`,
+    n => `★彡 ${n} 彡★`,
+    n => `『${n}』`,
+    n => `【${n}】`,
+    n => `《${n}》`,
+    n => `〔${n}〕`,
+    n => `★[ ${n} ]★`,
+    n => `⚔️${n}⚔️`,
+    n => `🔥${n}🔥`,
+    n => `👑${n}👑`,
+    n => `💎${n}💎`
+  ];
+
+  function generateNames() {
+    const raw = document.getElementById('nameInput').value.trim() || 'Akash';
+    const box = document.getElementById('results');
+    box.innerHTML = '';
+    const allResults = [];
+
+    // 16 pure Unicode fonts
+    maps.forEach(m => allResults.push(convertFont(raw, m)));
+
+    // 44 stylized symbol + mixed font combinations (Total 60 working styles)
+    frames.forEach((fn, i) => {
+      const base = i % 3 === 0 ? convertFont(raw, maps[0]) : (i % 3 === 1 ? convertFont(raw, maps[10]) : raw);
+      allResults.push(fn(base));
+    });
+
+    document.getElementById('countBadge').innerText = `${allResults.length} Working Fonts Ready`;
+
+    allResults.forEach(styled => {
+      const div = document.createElement('div');
+      div.className = 'name-card';
+      div.innerHTML = `<span class="name-text">${styled}</span><button class="copy-btn" onclick="copyText(this)">COPY</button>`;
+      div.querySelector('button').dataset.txt = styled;
+      box.appendChild(div);
+    });
+  }
+
+  function copyText(btn) {
+    const txt = btn.dataset.txt;
+    navigator.clipboard.writeText(txt);
+    const old = btn.innerText;
+    btn.innerText = 'COPIED ✓';
+    setTimeout(() => btn.innerText = old, 1200);
+  }
+
+  generateNames();
+</script>
+</body>
+</html>
