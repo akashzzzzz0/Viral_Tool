@@ -9,7 +9,7 @@ const admin = (request, env) => {
 const body = async (request) => { try { return await request.json(); } catch { return null; } };
 
 export async function onRequest({ request, env }) {
-  if (!env.DB) return json({ error: "Watch & Earn database is not configured. Add the WATCH_EARN_DB D1 binding." }, 503);
+  if (!env.DB) return json({ error: "Watch & Earn database is not configured. Add the DB D1 binding." }, 503);
   const url = new URL(request.url);
   const parts = url.pathname.split("/").filter(Boolean);
   const route = parts.slice(2).join("/");
@@ -42,7 +42,11 @@ export async function onRequest({ request, env }) {
       const visible = input?.visible === true;
       if (!/^[0-9a-f-]{36}$/i.test(sessionId) || !Number.isFinite(position) || !Number.isFinite(duration) || duration <= 0 || position < 0) return json({ error: "Invalid playback heartbeat." }, 400);
       const session = await env.DB.prepare("SELECT s.*,v.duration_seconds FROM watch_sessions s JOIN videos v ON v.id=s.video_id WHERE s.id=? AND s.status='watching'").bind(sessionId).first();
-      if (!session || now() - session.started_at > 4 * 60 * 60) return json({ error: "Watch session expired. Start the video again." }, 410);
+      if (!session) return json({ error: "Watch session not found or no longer active." }, 404);
+      if (now() - session.started_at > 4 * 60 * 60) {
+        await env.DB.prepare("UPDATE watch_sessions SET status='expired' WHERE id=? AND status='watching'").bind(sessionId).run();
+        return json({ error: "Watch session expired. Start the video again." }, 410);
+      }
       const timestamp = now();
       const elapsed = Math.max(0, Math.min(15, timestamp - session.last_heartbeat));
       const positionDelta = position - session.last_position;
@@ -65,10 +69,11 @@ export async function onRequest({ request, env }) {
       if (session.watched_seconds < required) return json({ error: "The required playback time has not been reached.", watchedSeconds: session.watched_seconds, requiredSeconds: required }, 400);
       const viewId = crypto.randomUUID();
       await env.DB.batch([
-        env.DB.prepare("INSERT INTO verified_views (id,video_id,session_id,watched_seconds,verified_at) VALUES (?,?,?,?,?)").bind(viewId, session.video_id, session.id, session.watched_seconds, now()),
-        env.DB.prepare("UPDATE watch_sessions SET status='completed' WHERE id=?").bind(session.id)
+        env.DB.prepare("INSERT OR IGNORE INTO verified_views (id,video_id,session_id,watched_seconds,verified_at) SELECT ?,?,?,?,? WHERE EXISTS (SELECT 1 FROM watch_sessions WHERE id=? AND status='watching')").bind(viewId, session.video_id, session.id, session.watched_seconds, now(), session.id),
+        env.DB.prepare("UPDATE watch_sessions SET status='completed' WHERE id=? AND status='watching'").bind(session.id)
       ]);
-      return json({ verified: true, viewId, message: "View recorded. This is not a cash reward or proof of ad-network revenue." });
+      const recorded = await env.DB.prepare("SELECT id FROM verified_views WHERE session_id=?").bind(session.id).first();
+      return json({ verified: Boolean(recorded), viewId: recorded?.id || null, message: "View recorded. This is not a cash reward or proof of ad-network revenue." });
     }
 
     if (route === "admin/summary" && method === "GET") {
