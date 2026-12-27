@@ -49,9 +49,9 @@ export async function onRequest({ request, env }) {
       const durationMatches = Math.abs(duration - session.duration_seconds) <= 2;
       const plausible = playing && visible && durationMatches && elapsed >= 4 && positionDelta >= 0 && positionDelta <= elapsed + 3 && position <= session.duration_seconds + 2;
       const credited = plausible ? Math.min(elapsed, positionDelta, 10) : 0;
-      await env.DB.prepare("UPDATE watch_sessions SET last_heartbeat=?,last_position=?,watched_seconds=MIN(watched_seconds+?,duration_seconds),heartbeat_count=heartbeat_count+1 WHERE id=?").bind(timestamp, Math.min(position, session.duration_seconds), credited, sessionId).run();
+      await env.DB.prepare("UPDATE watch_sessions SET last_heartbeat=?,last_position=?,watched_seconds=MIN(watched_seconds+?,?),heartbeat_count=heartbeat_count+1 WHERE id=?").bind(timestamp, Math.min(position, session.duration_seconds), credited, session.duration_seconds, sessionId).run();
       const updated = await env.DB.prepare("SELECT watched_seconds,duration_seconds FROM watch_sessions WHERE id=?").bind(sessionId).first();
-      return json({ accepted: credited > 0, watchedSeconds: updated.watched_seconds, requiredSeconds: Math.max(30, Math.ceil(updated.duration_seconds * 0.8)) });
+      return json({ accepted: credited > 0, watchedSeconds: updated.watched_seconds, requiredSeconds: Math.min(updated.duration_seconds, Math.max(30, Math.ceil(updated.duration_seconds * 0.8))) });
     }
 
     if (route === "complete" && method === "POST") {
@@ -61,7 +61,7 @@ export async function onRequest({ request, env }) {
       const session = await env.DB.prepare("SELECT s.*,v.duration_seconds FROM watch_sessions s JOIN videos v ON v.id=s.video_id WHERE s.id=?").bind(sessionId).first();
       if (!session) return json({ error: "Watch session not found." }, 404);
       if (session.status === "completed") return json({ verified: true, alreadyCompleted: true });
-      const required = Math.max(30, Math.ceil(session.duration_seconds * 0.8));
+      const required = Math.min(session.duration_seconds, Math.max(30, Math.ceil(session.duration_seconds * 0.8)));
       if (session.watched_seconds < required) return json({ error: "The required playback time has not been reached.", watchedSeconds: session.watched_seconds, requiredSeconds: required }, 400);
       const viewId = crypto.randomUUID();
       await env.DB.batch([
