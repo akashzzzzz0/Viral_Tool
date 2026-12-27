@@ -23,7 +23,9 @@
     .bio-card { background: rgba(30, 41, 59, 0.6); backdrop-filter: blur(12px); padding: 16px; border-radius: 16px; margin-bottom: 12px; border: 1px solid rgba(255, 255, 255, 0.08); }
     .bio-text { white-space: pre-line; font-size: 14px; line-height: 1.6; color: #f1f5f9; margin-bottom: 12px; }
     .copy-btn { width: 100%; background: linear-gradient(135deg, #6366f1, #ec4899); color: #fff; border: none; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
-  </style>
+  
+.ad-box.ad-banner{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;max-width:340px;min-height:280px;margin:18px auto;padding:10px;background:rgba(15,23,42,.6);border:1px solid rgba(148,163,184,.18);border-radius:14px;overflow:hidden}.ad-label{font-size:10px;line-height:1;color:#94a3b8;letter-spacing:.08em;text-transform:uppercase}.adsterra-banner-slot{display:flex;align-items:center;justify-content:center;width:300px;max-width:100%;min-height:250px;overflow:hidden}
+</style>
 </head>
 <body>
 <div class="container">
@@ -38,7 +40,21 @@
   </div>
 
   <!-- ADSTERRA TOP BANNER AD -->
-  <div class="ad-box">Adsterra Top Banner Space</div>
+  <div class="ad-box ad-banner" aria-label="Advertisement">
+  <div class="ad-label">Advertisement</div>
+  <div class="adsterra-banner-slot">
+    <script>
+      atOptions = {
+        'key' : 'bacf49f1699d78c1d87f2ad291a678d7',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/bacf49f1699d78c1d87f2ad291a678d7"></script>
+  </div>
+</div>
 
   <input type="text" id="userName" placeholder="Type your name to insert in Bios (e.g. Akash)..." oninput="renderBios()" />
 
