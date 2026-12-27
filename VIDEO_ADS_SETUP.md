@@ -1,32 +1,36 @@
 # Video advertising integration
 
-This repository is a static, browser-hosted website. The current Adsterra banner/Social Bar scripts are display/interactive placements; they are **not** a VAST video-ad tag.
+## What is now in the website
 
-## What is prepared
+- `video-ads.html`: a Video.js player integrated with Google's IMA SDK for publisher-authorized VAST video ads.
+- `ad-config.js`: the owner-controlled VAST tag and licensed video URL settings.
+- `index.html`: a Video Player card links to the new page.
 
-- `video-ads.html`: a Video.js player wired to Google's IMA SDK and a VAST-compatible ad plugin.
-- `ad-config.js`: the two site-owner configuration values needed to enable the player.
+The player remains safely disabled until both HTTPS URLs are configured. No demo revenue, fake impressions, autoplay, forced viewing, or rewarded-view promises are added.
 
-## Required before real ads can run
+## Provider research
 
-1. Add the website to an approved publisher account and obtain its actual VAST ad-tag URL. A normal banner, Social Bar, or Popunder script cannot be substituted for a VAST tag.
-2. Set `vastTagUrl` in `ad-config.js` to that exact HTTPS VAST tag.
-3. Set `contentVideoUrl` to an HTTPS video URL that the site owner owns or is licensed to stream. Do not use a YouTube-hosted video as an IMA monetization source; YouTube content monetization is governed by the YouTube Partner Program.
-4. Test with the provider's authorized test tag first, then switch to the live tag only after the provider approves the placement.
+- **HilltopAds** publicly lists Video VAST as a publisher ad format and advertises weekly payouts with a $20 threshold. Confirm accepted payment methods, country eligibility, and the exact payout options in the publisher account before relying on it: https://hilltopads.com/publishers
+- **Adsterra** publicly lists Pakistan (PKR) among supported local-currency bank-transfer countries and describes publisher payout methods. This confirms a Pakistan payout route is advertised, but the current public evidence reviewed here does not establish that every Adsterra publisher account receives a VAST video tag. Do not paste a banner/Social Bar/Popunder script into the VAST field: https://adsterra.com/blog/payouts-in-local-currency/
 
-## Google video demand
+These are provider options, not an assertion that an account has been approved or that a specific VAST tag has been issued.
 
-Google video ads are not activated by pasting an ordinary AdSense display code. Google documents AdSense/Ad Exchange video line items through Google Ad Manager and the IMA SDK. Access depends on the publisher's account and inventory eligibility. See:
+## Required publisher-side activation
+
+A real VAST tag is account-specific and is generated only after the publisher network accepts the site and enables the relevant format. The website owner must use a valid publisher account and follow the provider's age, identity, tax, and payment requirements. Never share passwords, identity documents, bank details, or private account tokens in source code or chat.
+
+Once an approved VAST tag and a licensed video URL are available, set them in `ad-config.js`:
+
+- `vastTagUrl`: the exact HTTPS VAST tag URL supplied by the publisher network.
+- `contentVideoUrl`: an HTTPS video URL owned by the site owner or licensed for use.
+- `contentVideoType`: the matching MIME type, normally `video/mp4`.
+
+Google's IMA SDK documentation: https://developers.google.com/interactive-media-ads
+
+Google Ad Manager video inventory setup and eligibility are separate from ordinary AdSense display ads:
 - https://support.google.com/admanager/answer/1734048
-- https://developers.google.com/interactive-media-ads
-
-## Adsterra
-
-Adsterra documents VAST video ads separately from its Social Bar/display formats. Request or copy the VAST tag from the publisher dashboard if the account/site is eligible:
-- https://adsterra.com/blog/monetize-website-with-vast-video-ads/
+- https://support.google.com/admanager/answer/1406467
 
 ## Earnings and payout
 
-The ad network is the source of truth for impressions, RPM, estimated revenue, invalid-traffic adjustments, thresholds, and payout status. This static site must not display invented earnings or collect bank credentials. Payout setup and payment destination are managed inside the publisher's verified account. A secure owner dashboard showing live earnings would require an authenticated server-side integration and provider API access; this static-only repository cannot securely provide that by itself.
-
-No automatic playback, forced viewing, rewarded-view promises, artificial impressions, or click incentives are implemented.
+The ad network's publisher dashboard is the source of truth for valid impressions, RPM/eCPM, estimated revenue, invalid-traffic adjustments, minimum thresholds, and payout status. The static website does not fabricate earnings or collect payment credentials. A live owner earnings dashboard would require a secure authenticated backend and an official provider reporting API; do not expose private API keys in browser JavaScript.
