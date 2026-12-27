@@ -1,0 +1,49 @@
+name: Watch & Earn validation
+on:
+  pull_request:
+    paths:
+      - 'functions/api/watch-earn/**'
+      - 'watch-earn*.html'
+      - 'migrations/**'
+      - '.github/workflows/watch-earn-validation.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'functions/api/watch-earn/**'
+      - 'watch-earn*.html'
+      - 'migrations/**'
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check API JavaScript syntax
+        run: node --check 'functions/api/watch-earn/[[path]].js'
+      - name: Check inline page scripts
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          for (const file of ['watch-earn.html', 'watch-earn-admin.html']) {
+            const html = fs.readFileSync(file, 'utf8');
+            const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)];
+            if (!scripts.length) throw new Error('No inline scripts found in ' + file);
+            scripts.forEach((match, index) => new vm.Script(match[1], { filename: file + '#script-' + index }));
+            console.log('Inline scripts passed:', file);
+          }
+          NODE
+      - name: Validate D1 migration
+        run: |
+          python3 - <<'PY'
+          import sqlite3
+          from pathlib import Path
+          db = sqlite3.connect(':memory:')
+          db.executescript(Path('migrations/0001_watch_earn.sql').read_text())
+          tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+          expected = {'videos', 'watch_sessions', 'verified_views'}
+          assert expected.issubset(tables), f'Missing tables: {expected - tables}'
+          print('D1 schema migration passed')
+          PY
