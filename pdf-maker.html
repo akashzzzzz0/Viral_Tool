@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo to PDF Converter • Akash Viral Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js" defer></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: radial-gradient(circle at top left, #1e1b4b, #090d16 55%, #0f172a); color: #f8fafc; min-height: 100vh; padding: 16px 16px 40px; }
+    .container { max-width: 680px; margin: 0 auto; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .back { color: #a5b4fc; text-decoration: none; font-size: 13px; font-weight: 700; background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255,255,255,0.1); padding: 9px 14px; border-radius: 12px; }
+    .dl-btn { background: linear-gradient(135deg, #10b981, #059669); color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; padding: 9px 14px; border-radius: 12px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25); }
+    .header { background: linear-gradient(135deg, #ef4444, #b91c1c); padding: 22px 18px; border-radius: 20px; text-align: center; margin-bottom: 16px; box-shadow: 0 10px 25px rgba(239, 68, 68, 0.25); }
+    .header h1 { font-size: 21px; font-weight: 800; }
+    .header p { font-size: 13px; opacity: 0.92; margin-top: 5px; }
+    .ad-box { background: rgba(15, 23, 42, 0.6); border: 1px dashed rgba(148, 163, 184, 0.3); border-radius: 14px; padding: 12px; text-align: center; font-size: 11px; color: #64748b; margin: 14px 0; }
+    .card { background: rgba(30, 41, 59, 0.65); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; padding: 20px; }
+    .file-drop { display: block; border: 2px dashed rgba(239, 68, 68, 0.6); background: rgba(15, 23, 42, 0.6); border-radius: 14px; padding: 24px 16px; text-align: center; cursor: pointer; margin-bottom: 14px; }
+    .file-drop input { display: none; }
+    .file-drop span { font-size: 14px; font-weight: 700; color: #fca5a5; display: block; margin-top: 6px; }
+    .btn-action { width: 100%; background: linear-gradient(135deg, #ef4444, #ec4899); color: #fff; padding: 14px; border: none; border-radius: 14px; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 18px rgba(239, 68, 68, 0.3); }
+    .btn-action:disabled { opacity: 0.6; cursor: not-allowed; }
+    .status { margin-top: 12px; font-size: 13px; color: #38bdf8; text-align: center; font-weight: 600; min-height: 20px; }
+    @media (max-width: 420px) { .top-bar { align-items: stretch; } .back, .dl-btn { text-align: center; font-size: 12px; padding: 9px 10px; } .header h1 { font-size: 19px; } }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="top-bar">
+    <a href="index.html" class="back">← All Apps</a>
+    <a href="#download-apk" onclick="alert('APK App link yahan update hoga!')" class="dl-btn">⬇ Download APK</a>
+  </div>
+
+  <div class="header">
+    <h1>📄 Photo to PDF Converter</h1>
+    <p>Combine Multiple Gallery Images into a Clean PDF File</p>
+  </div>
+
+  <!-- ADSTERRA TOP BANNER AD -->
+  <div class="ad-box">Adsterra Top Banner Space</div>
+
+  <div class="card">
+    <label class="file-drop">
+      <div style="font-size:32px;">🖼️</div>
+      <span id="fileLabel">Tap Here to Select Photos (JPG / JPEG / PNG)</span>
+      <input type="file" id="pdfImgs" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple onchange="updateLabel()" />
+    </label>
+    <button class="btn-action" id="convertBtn" type="button" onclick="createPDF()">⚡ Convert & Download PDF</button>
+    <div class="status" id="statusTxt" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- ADSTERRA BOTTOM AD -->
+  <div class="ad-box">Adsterra Bottom Ad Space</div>
+</div>
+
+<script>
+  function updateLabel() {
+    const files = document.getElementById('pdfImgs').files;
+    const count = files.length;
+    document.getElementById('fileLabel').innerText = count
+      ? `${count} Photo(s) Selected ✓`
+      : 'Tap Here to Select Photos (JPG / JPEG / PNG)';
+  }
+
+  function readImageFile(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error(`Could not read ${file.name}.`));
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        const image = new Image();
+        image.onload = () => resolve({ dataUrl, width: image.naturalWidth, height: image.naturalHeight });
+        image.onerror = () => reject(new Error(`${file.name} is not a valid supported image.`));
+        image.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function createPDF() {
+    const input = document.getElementById('pdfImgs');
+    const files = Array.from(input.files);
+    const status = document.getElementById('statusTxt');
+    const button = document.getElementById('convertBtn');
+
+    if (!files.length) {
+      alert('Please select at least 1 photo!');
+      return;
+    }
+
+    const unsupported = files.find(file => !['image/jpeg', 'image/png'].includes(file.type));
+    if (unsupported) {
+      status.innerText = `Unsupported file: ${unsupported.name}. Please choose JPG, JPEG, or PNG images.`;
+      return;
+    }
+
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      status.innerText = 'PDF library could not load. Check your internet connection and try again.';
+      return;
+    }
+
+    button.disabled = true;
+    status.innerText = 'Creating PDF... Please wait';
+
+    try {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+      const pageWidth = doc.internal.pageSize.getWidth();
+      const pageHeight = doc.internal.pageSize.getHeight();
+      const margin = 10;
+      const maxWidth = pageWidth - margin * 2;
+      const maxHeight = pageHeight - margin * 2;
+
+      for (let i = 0; i < files.length; i++) {
+        status.innerText = `Processing photo ${i + 1} of ${files.length}...`;
+        const image = await readImageFile(files[i]);
+        const isPng = files[i].type === 'image/png';
+        const format = isPng ? 'PNG' : 'JPEG';
+
+        // Fit the complete image inside the page without changing its aspect ratio.
+        const scale = Math.min(maxWidth / image.width, maxHeight / image.height);
+        const renderWidth = image.width * scale;
+        const renderHeight = image.height * scale;
+        const x = (pageWidth - renderWidth) / 2;
+        const y = (pageHeight - renderHeight) / 2;
+
+        if (i > 0) doc.addPage();
+        doc.addImage(image.dataUrl, format, x, y, renderWidth, renderHeight);
+      }
+
+      doc.save('Akash-Smart-Document.pdf');
+      status.innerText = '✅ PDF Downloaded Successfully!';
+    } catch (error) {
+      console.error('PDF creation failed:', error);
+      status.innerText = error.message || 'Could not create the PDF. Please try again.';
+    } finally {
+      button.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>
