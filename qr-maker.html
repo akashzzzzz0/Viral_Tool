@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instant QR Code Generator • Akash Viral Tools</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: radial-gradient(circle at top left, #1e1b4b, #090d16 55%, #0f172a); color: #f8fafc; min-height: 100vh; padding: 16px 16px 40px; }
+    .container { max-width: 680px; margin: 0 auto; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .back { color: #a5b4fc; text-decoration: none; font-size: 13px; font-weight: 700; background: rgba(30, 41, 59, 0.7); border: 1px solid rgba(255,255,255,0.1); padding: 9px 14px; border-radius: 12px; }
+    .dl-btn { background: linear-gradient(135deg, #10b981, #059669); color: #fff; text-decoration: none; font-size: 13px; font-weight: 700; padding: 9px 14px; border-radius: 12px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25); }
+    .header { background: linear-gradient(135deg, #6366f1, #9333ea); padding: 22px 18px; border-radius: 20px; text-align: center; margin-bottom: 16px; box-shadow: 0 10px 25px rgba(99, 102, 241, 0.25); }
+    .header h1 { font-size: 21px; font-weight: 800; }
+    .header p { font-size: 13px; opacity: 0.92; margin-top: 5px; }
+    .ad-box { background: rgba(15, 23, 42, 0.6); border: 1px dashed rgba(148, 163, 184, 0.3); border-radius: 14px; padding: 12px; text-align: center; font-size: 11px; color: #64748b; margin: 14px 0; }
+    .card { background: rgba(30, 41, 59, 0.65); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 18px; padding: 20px; text-align: center; }
+    input { width: 100%; padding: 14px; border-radius: 12px; border: 1px solid rgba(99, 102, 241, 0.45); background: rgba(15, 23, 42, 0.85); color: #fff; font-size: 14px; margin-bottom: 14px; outline: none; }
+    .btn-action { width: 100%; background: linear-gradient(135deg, #6366f1, #ec4899); color: #fff; padding: 14px; border: none; border-radius: 14px; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 18px rgba(99, 102, 241, 0.3); }
+    #qrBox { margin: 18px auto 10px; display: flex; justify-content: center; background: #fff; padding: 14px; border-radius: 16px; width: fit-content; }
+    #qrBox img, #qrBox canvas { display: block; max-width: 100%; height: auto; }
+    .btn-dl-qr { display: none; width: 100%; background: #10b981; color: #fff; padding: 12px; border: none; border-radius: 12px; font-weight: 800; cursor: pointer; margin-top: 10px; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="top-bar">
+    <a href="index.html" class="back">← All Apps</a>
+    <a href="#download-apk" onclick="alert('APK App link yahan update hoga!')" class="dl-btn">⬇ Download APK</a>
+  </div>
+
+  <div class="header">
+    <h1>📱 Instant QR Code Generator</h1>
+    <p>Create High-Resolution QR Codes for Links, Wi-Fi, UPI & Text</p>
+  </div>
+
+  <!-- ADSTERRA TOP BANNER AD -->
+  <div class="ad-box">Adsterra Top Banner Space</div>
+
+  <div class="card">
+    <input type="text" id="qrText" placeholder="Enter URL, text, phone, or UPI ID..." />
+    <button class="btn-action" onclick="makeQR()">⚡ Generate QR Code</button>
+    <div id="qrBox" style="display:none;"></div>
+    <button class="btn-dl-qr" id="dlQrBtn" onclick="downloadQR()">⬇ Download QR Image</button>
+  </div>
+
+  <!-- ADSTERRA BOTTOM AD -->
+  <div class="ad-box">Adsterra Bottom Ad Space</div>
+</div>
+
+<script>
+  let qrInstance = null;
+
+  function makeQR() {
+    const val = document.getElementById('qrText').value.trim();
+    if (!val) return alert('Please enter text or URL!');
+    if (typeof QRCode === 'undefined') {
+      return alert('QR generator library could not load. Please check your internet connection and try again.');
+    }
+
+    const box = document.getElementById('qrBox');
+    box.innerHTML = '';
+    box.style.display = 'flex';
+    document.getElementById('dlQrBtn').style.display = 'none';
+
+    try {
+      qrInstance = new QRCode(box, { text: val, width: 200, height: 200, correctLevel: QRCode.CorrectLevel.H });
+      document.getElementById('dlQrBtn').style.display = 'block';
+    } catch (error) {
+      box.innerHTML = '';
+      box.style.display = 'none';
+      alert('Could not generate this QR code. Please try shorter text.');
+    }
+  }
+
+  function downloadQR() {
+    const box = document.getElementById('qrBox');
+    const img = box.querySelector('img');
+    const canvas = box.querySelector('canvas');
+    let src = '';
+
+    if (canvas) {
+      src = canvas.toDataURL('image/png');
+    } else if (img && img.src) {
+      src = img.src;
+    }
+
+    if (!src) return alert('Generate a QR code first, then download it.');
+
+    const a = document.createElement('a');
+    a.href = src;
+    a.download = 'Akash-QR-Code.png';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+</script>
+</body>
+</html>
