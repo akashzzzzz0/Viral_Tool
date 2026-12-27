@@ -58,7 +58,7 @@ export async function onRequest({ request, env }) {
       const input = await body(request);
       const sessionId = String(input?.sessionId || "");
       if (!/^[0-9a-f-]{36}$/i.test(sessionId)) return json({ error: "Invalid session." }, 400);
-      const session = await env.DB.prepare("SELECT * FROM watch_sessions WHERE id=?").bind(sessionId).first();
+      const session = await env.DB.prepare("SELECT s.*,v.duration_seconds FROM watch_sessions s JOIN videos v ON v.id=s.video_id WHERE s.id=?").bind(sessionId).first();
       if (!session) return json({ error: "Watch session not found." }, 404);
       if (session.status === "completed") return json({ verified: true, alreadyCompleted: true });
       const required = Math.max(30, Math.ceil(session.duration_seconds * 0.8));
