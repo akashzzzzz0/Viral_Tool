@@ -65,6 +65,11 @@ export async function onRequest({ request, env }) {
       const session = await env.DB.prepare("SELECT s.*,v.duration_seconds FROM watch_sessions s JOIN videos v ON v.id=s.video_id WHERE s.id=?").bind(sessionId).first();
       if (!session) return json({ error: "Watch session not found." }, 404);
       if (session.status === "completed") return json({ verified: true, alreadyCompleted: true });
+      if (session.status !== "watching") return json({ error: "This watch session is no longer active." }, 410);
+      if (now() - session.started_at > 4 * 60 * 60) {
+        await env.DB.prepare("UPDATE watch_sessions SET status='expired' WHERE id=? AND status='watching'").bind(sessionId).run();
+        return json({ error: "Watch session expired. Start the video again." }, 410);
+      }
       const required = Math.min(session.duration_seconds, Math.max(30, Math.ceil(session.duration_seconds * 0.8)));
       if (session.watched_seconds < required) return json({ error: "The required playback time has not been reached.", watchedSeconds: session.watched_seconds, requiredSeconds: required }, 400);
       const viewId = crypto.randomUUID();
