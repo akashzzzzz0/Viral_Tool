@@ -95,6 +95,17 @@ export async function onRequest({ request, env }) {
       return json({ created: true, id: result.meta.last_row_id }, 201);
     }
 
+    if (route === "admin/videos" && method === "PATCH") {
+      if (!admin(request, env)) return json({ error: "Owner authorization required." }, 401);
+      const input = await body(request);
+      const videoId = Number(input?.id);
+      const active = input?.active;
+      if (!Number.isSafeInteger(videoId) || videoId < 1 || typeof active !== "boolean") return json({ error: "Provide a valid video ID and active status." }, 400);
+      const result = await env.DB.prepare("UPDATE videos SET active=? WHERE id=?").bind(active ? 1 : 0, videoId).run();
+      if (!result.meta.changes) return json({ error: "Video not found." }, 404);
+      return json({ updated: true, id: videoId, active });
+    }
+
     if (route === "admin/videos" && method === "GET") {
       if (!admin(request, env)) return json({ error: "Owner authorization required." }, 401);
       const { results = [] } = await env.DB.prepare("SELECT id,title,video_url,active,created_at FROM videos ORDER BY created_at DESC LIMIT 200").all();
