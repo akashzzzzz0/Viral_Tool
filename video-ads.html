@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Watch videos supported by publisher-authorized video advertising.">
+  <title>Video Player • Viral Tools</title>
+  <link rel="stylesheet" href="https://vjs.zencdn.net/8.23.4/video-js.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/videojs-ima@2.5.0/dist/videojs.ima.css">
+  <style>
+    *{box-sizing:border-box}body{margin:0;padding:18px;background:radial-gradient(circle at top left,#1e1b4b,#090d16 58%,#0f172a);color:#f8fafc;font-family:Arial,sans-serif;min-height:100vh}.wrap{max-width:850px;margin:auto}.back{color:#a5b4fc;text-decoration:none;font-weight:700}.panel{margin-top:18px;padding:20px;background:rgba(30,41,59,.78);border:1px solid rgba(255,255,255,.1);border-radius:18px}.panel h1{font-size:24px;margin:0 0 8px}.muted{color:#aab6ca;font-size:14px;line-height:1.6}.video-js{width:100%;aspect-ratio:16/9;height:auto;margin-top:18px;background:#020617;border-radius:12px;overflow:hidden}.notice{padding:14px;border:1px solid rgba(250,204,21,.3);background:rgba(120,53,15,.18);border-radius:12px;color:#fde68a;font-size:13px;line-height:1.6}.hidden{display:none!important}footer{color:#8492a8;font-size:12px;margin:18px 0;text-align:center}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <a class="back" href="index.html">← Back to Viral Tools</a>
+  <section class="panel">
+    <h1>Video Player</h1>
+    <p class="muted">Publisher-authorized video advertising is requested through a VAST-compatible player. Ads are not forced; the ad provider decides whether an eligible ad is available.</p>
+    <div id="setupNotice" class="notice" role="status">Video advertising is not configured yet. The site owner must add an approved VAST tag and a video URL they own or are licensed to stream. No test impressions or earnings are fabricated.</div>
+    <video id="content_video" class="video-js vjs-default-skin vjs-big-play-centered" controls playsinline preload="metadata" aria-label="Video player"></video>
+  </section>
+  <footer>Advertising is supplied and measured by the configured publisher network. Payments are made by that network to its verified publisher account.</footer>
+</main>
+<script src="https://vjs.zencdn.net/8.23.4/video.min.js"></script>
+<script src="https://imasdk.googleapis.com/js/sdkloader/ima3.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/videojs-contrib-ads@7.5.2/dist/videojs-contrib-ads.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/videojs-ima@2.5.0/dist/videojs.ima.min.js"></script>
+<script src="ad-config.js"></script>
+<script>
+(function(){
+  const cfg = window.VIRAL_VIDEO_AD_CONFIG || {};
+  const notice = document.getElementById('setupNotice');
+  const validUrl = value => {
+    try { const u = new URL(value); return u.protocol === 'https:'; }
+    catch (_) { return false; }
+  };
+  if (!validUrl(cfg.vastTagUrl) || !validUrl(cfg.contentVideoUrl)) return;
+  const player = videojs('content_video');
+  player.src({src:cfg.contentVideoUrl,type:cfg.contentVideoType || 'video/mp4'});
+  player.ima({adTagUrl:cfg.vastTagUrl, debug:false});
+  notice.classList.add('hidden');
+  player.ready(function(){
+    player.one('play',function(){
+      try { player.ima.initializeAdDisplayContainer(); } catch (error) {
+        console.warn('IMA display container could not initialize.', error);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
