@@ -6,8 +6,9 @@ on:
       - 'watch-earn*.html'
       - 'migrations/**'
       - '.github/workflows/watch-earn-validation.yml'
+  workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, feat/watch-earn-platform-phase1]
     paths:
       - 'functions/api/watch-earn/**'
       - 'watch-earn*.html'
